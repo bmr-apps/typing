@@ -1,0 +1,12 @@
+{
+  "slug": "typing",
+  "name": "별무리 타자 연습",
+  "schema": "typing",
+  "db_role": "typing_dev",
+  "bucket": "typing",
+  "function": "typing-fn",
+  "secret_prefix": "TYPING_",
+  "supabase_ref": "psupfmarnyxontorftio",
+  "url": "https://apps.bmrschool.net/typing/",
+  "template": "bmr-app-templates v2"
+}
