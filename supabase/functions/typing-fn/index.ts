@@ -149,26 +149,6 @@ Deno.serve(async (req) => {
       return json(req, 200, { app: SCHEMA, user, ai_token_set: Boolean(secret('AI_TOKEN')), db: Boolean(db), time: new Date().toISOString() });
     }
 
-    // 임시 자체 점검 — AI 토큰·hub-ai 연결 확인용 (확인 뒤 제거)
-    if (path === '/ai-selftest' && req.method === 'POST') {
-      if (req.headers.get('x-typing-selftest') !== 'st-9f3a71c4e2') return json(req, 404, { error: '없는 경로입니다.' });
-      let kind: 'word' | 'short' = 'word';
-      let count = 16;
-      let lang: 'ko' | 'en' = 'ko';
-      try {
-        const b = await req.json() as { kind?: unknown; count?: unknown; lang?: unknown };
-        if (b?.kind === 'short') kind = 'short';
-        if (b?.lang === 'en') lang = 'en';
-        if (Number(b?.count)) count = Math.max(3, Math.min(20, Number(b.count)));
-      } catch { /* 기본값 */ }
-      try {
-        const r = await generate(kind, lang, '우리 학교', count);
-        return json(req, 200, { kind, lang, count, model: r.model, provider: r.provider, text: r.text, items: r.items });
-      } catch (e) {
-        return json(req, 502, { error: String((e as Error)?.message || e) });
-      }
-    }
-
     if (path === '/ai-text' && req.method === 'POST') {
       if (!user) return json(req, 401, { error: 'AI 문장은 로그인 후에 쓸 수 있습니다.' });
       if (rateLimited(user.id)) return json(req, 429, { error: '잠시 뒤에 다시 시도해 주세요. (1분에 10번까지)' });
