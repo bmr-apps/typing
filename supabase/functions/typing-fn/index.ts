@@ -112,7 +112,8 @@ function buildPrompt(kind: 'word' | 'short', lang: 'ko' | 'en', topic: string, c
 - ${count} short passages about the topic
 - each 40-110 characters, one or two sentences ending with a period
 - no line breaks, no emoji, no quotation marks, calm and positive`);
-  const prompt = `${ko ? '주제' : 'Topic'}: ${topic}\n${rules}\n\n${ko ? '출력 형식' : 'Output'}: {"items": [${ko ? '"첫 번째", "두 번째"' : '"first", "second"'}]}`;
+  const langRule = ko ? '모든 항목은 반드시 한국어로 쓴다.' : 'Write every item in English, even if the topic is written in another language.';
+  const prompt = `${ko ? '주제' : 'Topic'}: ${topic}\n${langRule}\n${rules}\n\n${ko ? '출력 형식' : 'Output'}: {"items": [${ko ? '"첫 번째", "두 번째"' : '"first", "second"'}]}`;
   return { system, prompt };
 }
 
