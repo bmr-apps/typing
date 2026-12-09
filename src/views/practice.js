@@ -123,7 +123,7 @@ export function startPractice(cfg) {
         b.appendChild(big);
         if (small.textContent) b.appendChild(small);
         const f = fingerOf(key.k);
-        if (f) { b.classList.add(fingerClass(key.k)); b.title = `${f[0]} ${f[1]}손가락`; }
+        if (f) { b.classList.add(fingerClass(key.k)); b.title = f[0] === '엄지' ? '엄지손가락' : `${f[0]} ${f[1]}손가락`; }
         r.appendChild(b);
       }
       els.kb.appendChild(r);
@@ -162,11 +162,12 @@ export function startPractice(cfg) {
       if (sh) sh.classList.add('next-shift');
     }
     const f = k.finger;
-    const sub = k.key === ' ' ? 'Space' : k.key === 'Enter' ? 'Enter' : `${k.shift ? 'Shift + ' : ''}${String(k.key || '').toUpperCase()}`;
+    const finger = f ? (f[0] === '엄지' ? '엄지손가락' : `${f[0]} ${f[1]}손가락`) : '';
+    const sub = k.key === ' ' || k.key === 'Enter' ? '' : `${k.shift ? 'Shift + ' : ''}${String(k.key || '').toUpperCase()}`;
     els.next.innerHTML = `
       <span class="nx-label">다음 글쇠</span>
       <b class="nx-key">${esc(k.key === ' ' ? '스페이스' : k.key === 'Enter' ? 'Enter' : (k.label === ' ' ? '스페이스' : k.label))}</b>
-      <span class="nx-sub">${esc(sub)}${f ? ` · ${esc(f[0])} ${esc(f[1])}손가락` : ''}</span>`;
+      <span class="nx-sub">${esc(sub)}${sub && finger ? ' · ' : ''}${esc(finger)}</span>`;
   }
 
   // ---------------------------------------------------------------- 측정
