@@ -1,5 +1,5 @@
 // 연습 화면 — 타자 입력 처리(한글 IME 조합 포함), 가상 키보드, 실시간 측정, 결과 창
-import { buildPlan, buildUnits, toJamoSeq, toJamo, keyLabel, fingerOf, handOf, KB_ROWS, fingerClass, koLabelFor } from '../keymap.js';
+import { buildPlan, buildUnits, toJamoSeq, toJamo, fingerOf, handOf, KB_ROWS, fingerClass } from '../keymap.js';
 import { ICON, esc, openModal, closeModal, toast } from '../ui.js';
 import { saveResult, localRecords } from '../api.js';
 
@@ -50,7 +50,7 @@ export function startPractice(cfg) {
     <div class="p-main">
       <div class="p-text${cfg.mode === 'long' ? ' top' : ''}" id="p-text" tabindex="-1" aria-label="연습 문장"><div class="p-inner" id="p-inner"></div></div>
       <textarea id="p-input" class="p-input" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off"
-        spellcheck="false" aria-label="타자 입력" enterkeyhint="done"></textarea>
+        spellcheck="false" aria-label="타자 입력" enterkeyhint="${cfg.mode === 'long' ? 'enter' : 'done'}"></textarea>
       <div class="p-focus" id="p-focus"><b>화면을 눌러 타자를 시작하세요</b><span>한글은 조합 중인 글자가 그대로 인정됩니다</span></div>
       <div class="p-composing" id="p-composing" hidden></div>
     </div>

@@ -65,13 +65,7 @@ export function renderHome(app, ctx = {}) {
         onExit: () => ctx.refresh?.(),
       };
     } else {
-      const t = longTextById(prefs.longId[lang]);
-      cfg = {
-        mode, lang, text: t.paragraphs.join('\n'), title: `긴 글 · ${t.title}`, badge: `긴 글 · ${t.title}`,
-        stage: t.kind, textId: t.id,
-        nextLabel: null,
-        onExit: () => ctx.refresh?.(),
-      };
+      cfg = makeLongCfg(prefs.longId[lang], lang);
     }
     if (cfg) startPractice(cfg);
   }
@@ -86,6 +80,19 @@ export function renderHome(app, ctx = {}) {
       textId: `${lang}-${stage.id}`,
       nextLabel: next ? `다음 단계 · ${next.name}` : null,
       onNext: next ? () => { prefs.stage[lang] = next.id; savePrefs(prefs); return makePositionCfg(next.id, lang); } : null,
+      onExit: () => ctx.refresh?.(),
+    };
+  }
+
+  function makeLongCfg(id, lang) {
+    const list = longTexts(lang);
+    const t = list.find((x) => x.id === id) ?? list[0];
+    const next = list[(list.findIndex((x) => x.id === t.id) + 1) % list.length];
+    return {
+      mode: 'long', lang, text: t.paragraphs.join('\n'), title: `긴 글 · ${t.title}`, badge: `긴 글 · ${t.title}`,
+      stage: t.kind, textId: t.id,
+      nextLabel: next && next.id !== t.id ? `다음 글 · ${next.title}` : null,
+      onNext: next && next.id !== t.id ? () => { prefs.longId[lang] = next.id; savePrefs(prefs); return makeLongCfg(next.id, lang); } : null,
       onExit: () => ctx.refresh?.(),
     };
   }

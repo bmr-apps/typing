@@ -2,7 +2,7 @@
 import { ICON, esc, toast } from '../ui.js';
 import { KB_ROWS, fingerClass } from '../keymap.js';
 import { MODES } from '../content.js';
-import { localRecords, listMyRecords, getMyProfile, saveMyProfile, clearLocalRecords } from '../api.js';
+import { localRecords, listMyRecords, getMyProfile, saveMyProfile } from '../api.js';
 
 const MODE_NAME = Object.fromEntries(Object.values(MODES).map((m) => [m.id, m.name]));
 
