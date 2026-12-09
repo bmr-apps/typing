@@ -441,7 +441,7 @@ img { max-width: 100%; }
   .mark svg { width: 24px; height: 24px; }
   .titles { flex: 1 1 auto; min-width: 0; }
   .titles h1 { font-size: 16px; }
-  .titles p { font-size: 9.5px; }
+  .titles p { font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .account { order: 2; margin-left: auto; }
   .nav { order: 3; width: 100%; margin-left: 0; justify-content: space-between; }
   .nav a { flex: 1; text-align: center; padding: 7px 4px; font-size: 13px; }
@@ -452,6 +452,9 @@ img { max-width: 100%; }
   .hero-copy h2 { font-size: 27px; }
   .hero-copy .lead { font-size: 13px; }
   .hero-facts > div { min-width: 88px; padding: 6px 9px; }
+  .art-kb { max-width: 208px; gap: 5px; }
+  .art-row { gap: 4px; }
+  .art-row i { max-width: 26px; font-size: 9px; }
   .hero-facts b { font-size: 18px; }
   .setup { padding: 14px 12px; box-shadow: 5px 5px 0 var(--line); }
   .lang { padding: 6px 12px; }
