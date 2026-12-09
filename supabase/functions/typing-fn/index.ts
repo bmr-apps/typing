@@ -102,13 +102,16 @@ Deno.serve(async (req) => {
     if (path === '/ai-selftest' && req.method === 'POST') {
       if (req.headers.get('x-typing-selftest') !== 'st-9f3a71c4e2') return json(req, 404, { error: '없는 경로입니다.' });
       try {
+        let mt = 800;
+        try { const b = await req.json() as { max_tokens?: unknown }; mt = Math.max(100, Math.min(3000, Number(b?.max_tokens) || 800)); } catch { /* 기본값 */ }
         const r = await askHubAi({
-          prompt: '타자 연습용 한국어 낱말 5개를 만들어라. 출력: {"items": ["낱말1", "낱말2", "낱말3", "낱말4", "낱말5"]}',
-          system: 'JSON만 출력한다. 설명은 쓰지 않는다.',
+          prompt: '주제: 우리 학교. 규칙: 서로 다른 한국어 낱말 16개, 공백 없는 2~10자, 조사·문장부호 없이. 출력: {"items": ["낱말1", "낱말2"]}',
+          system: '너는 타자 연습 문장 도우미다. JSON만 출력한다.',
           response_mime_type: 'application/json',
-          max_tokens: 200,
+          max_tokens: mt,
+          temperature: 0.85,
         });
-        return json(req, 200, { model: r.model, provider: r.provider, text: r.text, items: cleanItems(parseItems(r.text), 6) });
+        return json(req, 200, { max_tokens: mt, model: r.model, provider: r.provider, text: r.text, items: cleanItems(parseItems(r.text), 20) });
       } catch (e) {
         return json(req, 502, { error: String((e as Error)?.message || e) });
       }
