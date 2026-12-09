@@ -1,7 +1,7 @@
 // 연습 화면 — 타자 입력 처리(한글 IME 조합 포함), 가상 키보드, 실시간 측정, 결과 창
 import { buildPlan, buildUnits, toJamoSeq, toJamo, keyLabel, fingerOf, handOf, KB_ROWS, fingerClass, koLabelFor } from '../keymap.js';
 import { ICON, esc, openModal, closeModal, toast } from '../ui.js';
-import { saveResult } from '../api.js';
+import { saveResult, localRecords } from '../api.js';
 
 const fmtTime = (ms) => {
   const s = Math.max(0, Math.floor(ms / 1000));
@@ -313,6 +313,7 @@ export function startPractice(cfg) {
   els.input.addEventListener('blur', () => {
     if (started && !finished && !pausedAt) pausedAt = performance.now();
   });
+  els.focus.addEventListener('click', () => els.input.focus());
   els.text.addEventListener('click', () => els.input.focus());
   els.text.addEventListener('touchstart', () => els.input.focus(), { passive: true });
 
@@ -361,6 +362,9 @@ export function startPractice(cfg) {
       errors: [...errKeys.values()].sort((a, b) => b.count - a.count).slice(0, 8).map((x) => ({ key: x.key, shift: x.shift, label: x.label, count: x.count })),
     };
     const title = r.early ? '여기까지 연습했어요' : '연습 완료!';
+    const hist = localRecords().filter((x) => x.mode === cfg.mode && x.lang === lang);
+    const bestPrev = hist.reduce((m, x) => Math.max(m, Number(x.cpm) || 0), 0);
+    const avgPrev = hist.length ? Math.round(hist.reduce((a, x) => a + (Number(x.cpm) || 0), 0) / hist.length) : 0;
     const weak = r.top.length
       ? r.top.map((x, i) => `<li><b>${i + 1}. ${esc(x.label === ' ' ? '스페이스' : x.label === '\n' ? 'Enter' : x.label)}</b><span>${x.key ? `(${esc(x.key.toUpperCase())})` : ''} · ${x.count}회 틀림</span></li>`).join('')
       : '<li class="none">오타 없이 깔끔했습니다.</li>';
@@ -374,6 +378,7 @@ export function startPractice(cfg) {
           <div><b>${fmtTime(r.ms)}</b><span>걸린 시간</span></div>
           ${lang === 'en' ? `<div><b>${r.wpm}</b><span>WPM</span></div>` : `<div><b>${r.keystrokes}</b><span>입력한 타수</span></div>`}
         </div>
+        <p class="res-hist">${bestPrev ? `이 모드 최고 <b>${bestPrev}</b>타/분 · 평균 <b>${avgPrev}</b>타/분 <span>(이 기기)</span>` : '이 모드 첫 기록입니다.'}</p>
         <div class="res-weak">
           <h4>오타가 많았던 글쇠</h4>
           <ul>${weak}</ul>
