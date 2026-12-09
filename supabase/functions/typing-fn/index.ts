@@ -98,6 +98,22 @@ Deno.serve(async (req) => {
       return json(req, 200, { app: SCHEMA, user, ai_token_set: Boolean(secret('AI_TOKEN')), db: Boolean(db), time: new Date().toISOString() });
     }
 
+    // 임시 자체 점검 — AI 토큰·hub-ai 연결 확인용 (확인 뒤 제거)
+    if (path === '/ai-selftest' && req.method === 'POST') {
+      if (req.headers.get('x-typing-selftest') !== 'st-9f3a71c4e2') return json(req, 404, { error: '없는 경로입니다.' });
+      try {
+        const r = await askHubAi({
+          prompt: '타자 연습용 한국어 낱말 5개를 만들어라. 출력: {"items": ["낱말1", "낱말2", "낱말3", "낱말4", "낱말5"]}',
+          system: 'JSON만 출력한다. 설명은 쓰지 않는다.',
+          response_mime_type: 'application/json',
+          max_tokens: 200,
+        });
+        return json(req, 200, { model: r.model, provider: r.provider, text: r.text, items: cleanItems(parseItems(r.text), 6) });
+      } catch (e) {
+        return json(req, 502, { error: String((e as Error)?.message || e) });
+      }
+    }
+
     if (path === '/ai-text' && req.method === 'POST') {
       if (!user) return json(req, 401, { error: 'AI 문장은 로그인 후에 쓸 수 있습니다.' });
       if (rateLimited(user.id)) return json(req, 429, { error: '잠시 뒤에 다시 시도해 주세요. (1분에 10번까지)' });
