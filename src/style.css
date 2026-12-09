@@ -365,6 +365,7 @@ img { max-width: 100%; }
 .kb-heat .kb-key { height: 30px; box-shadow: none; border-width: 1.5px; }
 .kb-heat .kb-key b { font-size: 10px; }
 .kb-heat .kb-key i { position: absolute; right: 2px; top: 1px; font-size: 7.5px; font-weight: 900; color: #7a2a1c; }
+.kb-heat .kb-key.space i { right: 8px; }
 .kb-key.heat.h0 { opacity: .55; }
 .kb-key.heat.h1 { background: #fff3b0; }
 .kb-key.heat.h2 { background: #ffd98a; }
@@ -377,7 +378,7 @@ img { max-width: 100%; }
 .weak-list li span { color: var(--muted); font-weight: 750; font-size: 12px; }
 .rec-list { margin-top: 10px; display: grid; gap: 6px; max-height: 380px; overflow: auto; }
 .rec { display: grid; grid-template-columns: 1fr auto auto auto; gap: 10px; align-items: center; border: 1.5px solid #ddd6c4; background: #fff; padding: 6px 8px; }
-.rec .chip { font-size: 10px; border-width: 1.5px; }
+.rec .chip { font-size: 10px; border-width: 1.5px; justify-self: start; }
 .rec b { font-size: 16px; font-weight: 900; font-variant-numeric: tabular-nums; }
 .rec b small { font-size: 9px; font-weight: 800; color: var(--muted); margin-left: 2px; }
 .rec-acc { font-size: 12px; font-weight: 800; color: #045e25; }
