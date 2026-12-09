@@ -455,6 +455,7 @@ img { max-width: 100%; }
   .art-kb { max-width: 208px; gap: 5px; }
   .art-row { gap: 4px; }
   .art-row i { max-width: 26px; font-size: 9px; }
+  .art-chip.c1 { display: none; }
   .hero-facts b { font-size: 18px; }
   .setup { padding: 14px 12px; box-shadow: 5px 5px 0 var(--line); }
   .lang { padding: 6px 12px; }
